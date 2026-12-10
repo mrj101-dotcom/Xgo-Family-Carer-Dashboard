@@ -1,0 +1,68 @@
+{
+  "care_person": {
+    "name": "Alex",
+    "safe_zone": {
+      "centre": "Home, Coolum",
+      "radius_m": 200
+    }
+  },
+  "emergency_numbers": {
+    "beyond_blue": "1300 22 4636",
+    "emergency": "000",
+    "lifeline": "13 11 14"
+  },
+  "gemini": {
+    "api_key": "",
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta",
+    "model": "gemini-3.8-flash",
+    "pro_model": "gemini-3-pro"
+  },
+  "large_text_default": false,
+  "medicines_today": [
+    {
+      "dose": "One tablet with breakfast",
+      "name": "Morning tablet",
+      "taken": true,
+      "time": "08:00"
+    },
+    {
+      "dose": "One tablet with lunch",
+      "name": "Midday tablet",
+      "taken": true,
+      "time": "12:00"
+    },
+    {
+      "dose": "One tablet with dinner",
+      "name": "Evening tablet",
+      "taken": false,
+      "time": "18:00"
+    }
+  ],
+  "next_of_kin": [
+    {
+      "name": "Sarah Mitchell",
+      "phone": "0412 345 678",
+      "relationship": "daughter",
+      "role": "first contact"
+    },
+    {
+      "name": "Tom Mitchell",
+      "phone": "0433 210 987",
+      "relationship": "son",
+      "role": "second contact"
+    }
+  ],
+  "note": "Example settings only. No real personal data. Sample data only \u2014 replace names, numbers and medicines with your own family's details. See README.md for honest limits.",
+  "price_usd": 49,
+  "product_name": "Garland Family Carer Dashboard",
+  "reminders_on": true,
+  "shopping_list": [
+    "Milk \u2014 2 L full cream",
+    "Bread \u2014 wholemeal loaf",
+    "Bananas \u2014 1 bunch",
+    "Toilet paper \u2014 1 pack"
+  ],
+  "version": "1.3.2",
+  "voice_on": true,
+  "voice_rate": 0.9
+}

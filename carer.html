@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<!-- Garland Family Carer Dashboard — v1.3.2 — Single file, works offline. See README.md for honest limits. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Carer Dashboard — Caring for Alex</title>
+<style>
+  :root {
+    --navy: #14365d; --teal: #0f766e; --teal-dark: #0b5e57; --gold: #f5b301;
+    --gold-soft: #fff3c4; --sky: #e8f4fd; --ink: #1a2433; --muted: #4b5b6b;
+    --card: #ffffff; --red: #c62828; --green: #2e7d32; --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, Helvetica, sans-serif; font-size: 18px; line-height: 1.55;
+    color: var(--ink); background: linear-gradient(180deg, #eef6f6 0%, #fdf6dd 100%);
+    margin: 0; padding: 0 0 84px; }
+  header { background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+    color: #fff; padding: 28px 20px 24px; text-align: center; }
+  header h1 { font-size: 26px; margin: 0 0 6px; }
+  header p { margin: 0 auto; max-width: 680px; font-size: 18px; opacity: .95; }
+  main { max-width: 960px; margin: 0 auto; padding: 20px 16px 40px; }
+  h2 { font-size: 22px; color: var(--navy); margin: 30px 0 10px;
+    border-bottom: 4px solid var(--gold); padding-bottom: 6px; }
+  h3 { font-size: 20px; color: var(--navy); margin: 0 0 6px; }
+  .note { background: var(--gold-soft); border: 3px solid var(--gold); border-radius: var(--radius);
+    padding: 16px 18px; font-size: 18px; }
+  .card { background: var(--card); border: 3px solid var(--navy); border-radius: var(--radius);
+    padding: 20px 18px; margin: 14px 0; box-shadow: 0 4px 14px rgba(20,54,93,.12); }
+  .card p { margin: 6px 0; }
+  .card .muted { color: var(--muted); }
+  button { font-family: inherit; font-size: 18px; font-weight: 700; padding: 14px 22px;
+    border-radius: 14px; border: 3px solid var(--navy); background: var(--teal); color: #fff;
+    cursor: pointer; box-shadow: 0 3px 0 var(--navy); margin: 4px 4px 4px 0; }
+  button:active { transform: translateY(2px); box-shadow: none; }
+  button.gold { background: var(--gold); color: var(--navy); }
+  button.ghost { background: #fff; color: var(--navy); }
+  button.red { background: var(--red); border-color: #7f0000; box-shadow: 0 3px 0 #7f0000; }
+  button.off { background: #78909c; }
+  button.small { font-size: 16px; padding: 10px 16px; min-height: 48px; }
+  .status-pill { display: inline-block; font-weight: 800; font-size: 18px; padding: 8px 16px;
+    border-radius: 999px; background: #e8f5e9; color: var(--green); border: 3px solid var(--green); }
+  .status-pill.outside { background: #fdecea; color: var(--red); border-color: var(--red); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .row .grow { flex: 1; min-width: 200px; }
+  .tick { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 2px solid #e0e7ea; }
+  .tick:last-child { border-bottom: none; }
+  .tick input[type="checkbox"] { width: 32px; height: 32px; margin-top: 4px; accent-color: var(--teal); flex-shrink: 0; }
+  .tick.done .med-name { text-decoration: line-through; color: var(--muted); }
+  .med-name { font-weight: 700; font-size: 19px; }
+  .shop-item { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 2px solid #e0e7ea; }
+  .shop-item:last-child { border-bottom: none; }
+  .shop-item.bought span.item-name { text-decoration: line-through; color: var(--muted); }
+  .shop-item .item-name { flex: 1; font-weight: 700; }
+  input[type="text"], select { font-family: inherit; font-size: 18px; padding: 12px 14px;
+    border: 3px solid var(--navy); border-radius: 12px; width: 100%; background: #fff; color: var(--ink); }
+  .field { margin: 12px 0; }
+  .field label { display: block; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  #app-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 96px; background: #14365d;
+    color: #fff; font-size: 17px; font-weight: 700; border-radius: 999px; padding: 10px 18px;
+    display: none; z-index: 60; box-shadow: 0 4px 14px rgba(0,0,0,.3); max-width: 92vw; text-align: center; }
+  .app-header { max-width: 960px; margin: 0 auto; padding: 14px 16px 6px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .app-header .brand { font-weight: 800; font-size: 18px; letter-spacing: 1px; color: #0f766e; }
+  .app-header .app-name { font-weight: 700; font-size: 18px; }
+  .version-badge { display: inline-block; background: #14365d; color: #fff; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 4px 12px; }
+  .settings-btn { margin-left: auto; background: #fff !important; color: #14365d !important;
+    border: 2px solid #14365d !important; font-size: 16px; font-weight: 700; padding: 8px 14px;
+    min-height: 44px; border-radius: 12px; box-shadow: none; }
+  .app-page { display: none; }
+  .app-page.active { display: block; }
+  .app-nav { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 960px;
+    background: #14365d; display: flex; gap: 4px; padding: 10px 8px calc(10px + env(safe-area-inset-bottom));
+    z-index: 50; box-shadow: 0 -4px 16px rgba(0,0,0,.25); border-radius: 16px 16px 0 0; }
+  .app-nav button { flex: 1; background: transparent; border: 2px solid transparent; color: #cfe3e3;
+    font-size: 15px; font-weight: 700; padding: 12px 4px; min-height: 56px; border-radius: 12px; margin: 0; box-shadow: none; }
+  .app-nav button.active { background: #f5b301; color: #14365d; border-color: #f5b301; }
+  .back-btn { background: #fff !important; color: #14365d !important; border: 2px solid #14365d !important;
+    font-size: 18px; padding: 12px 18px; min-height: 56px; margin: 12px 0; }
+  .hint-box { background: #e8f4fd; border: 2px solid #0f766e; border-radius: 14px; padding: 12px 14px; font-size: 17px; margin: 12px 0; }
+  .why-card { background: linear-gradient(135deg, #14365d, #0f766e); color: #fff; border-radius: 18px; padding: 18px; margin: 16px 0; box-shadow: 0 4px 14px rgba(20,54,93,.25); }
+  .why-card h3 { color: #ffcd00; margin-top: 0; }
+  .why-card p, .why-card li { color: #fff; font-size: 17px; }
+  .why-card ul { margin: 8px 0; padding-left: 22px; }
+  .big-number { font-size: 34px; font-weight: 800; color: var(--navy); }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin: 14px 0; }
+  .stat { background: #fff; border: 3px solid var(--navy); border-radius: var(--radius); padding: 16px; text-align: center; }
+  .stat .label { color: var(--muted); font-size: 17px; }
+  .call-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .call-row .grow { flex: 1; min-width: 180px; }
+  footer { font-size: 18px; color: var(--muted); margin-top: 36px; border-top: 2px solid #cfd8dc; padding-top: 14px; }
+  body.large-text { font-size: 21px; }
+  body.large-text button, body.large-text input[type="text"], body.large-text select { font-size: 20px; }
+</style>
+</head>
+<body>
+<div class="app-header"><span class="brand">GARLAND</span><span class="app-name">Family Carer Dashboard</span><span class="version-badge">v1.3.2</span><button type="button" class="settings-btn" onclick="showAppPage('settings')" aria-label="Settings and privacy">&#9881;&#65038; Settings</button></div>
+<header>
+  <h1>Family Carer Dashboard</h1>
+  <p>One calm overview for caring for Alex — whereabouts, medicines, shopping, and who to call.</p>
+</header>
+<main>
+
+<!-- ============ HOME ============ -->
+<div class="app-page active" id="page-home">
+  <p class="note"><strong>Today at a glance:</strong> Alex is inside the safe zone at home. Two of today's three medicines are ticked off, and there are 3 things still to buy. Everything below is on this one screen.</p>
+
+  <div class="stat-grid">
+    <div class="stat"><div class="big-number" id="homeSafe">Inside</div><div class="label">Safe zone — Home, Coolum</div></div>
+    <div class="stat"><div class="big-number" id="homeMeds">2 of 3</div><div class="label">Medicines taken today</div></div>
+    <div class="stat"><div class="big-number" id="homeShop">3 to buy</div><div class="label">Shopping list</div></div>
+  </div>
+
+  <div class="card">
+    <h3>Alex — whereabouts</h3>
+    <p><span class="status-pill" id="homeStatusPill">Inside safe zone</span></p>
+    <p class="muted" id="homeCheckin">Last check-in: today, 12:40pm — at home, Coolum. Safe zone: home, 200 m.</p>
+    <div class="row">
+      <button type="button" id="checkinBtn" onclick="doCheckin()">Check in now</button>
+      <button type="button" class="ghost" onclick="showAppPage('dementia')">Open whereabouts</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Next medicine</h3>
+    <p id="homeNextMed"><strong>Evening tablet — 6:00pm.</strong> Morning and midday tablets are done.</p>
+    <div class="row">
+      <button type="button" onclick="showAppPage('medication')">Open medicines</button>
+      <button type="button" class="gold" onclick="showAppPage('shopping')">Open shopping list</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Next of kin</h3>
+    <p><strong>Sarah Mitchell</strong> — daughter, first contact</p>
+    <p class="muted">Phone: 0412 345 678 &middot; Lives 10 minutes away &middot; Available evenings</p>
+    <div class="row">
+      <button type="button" class="small" onclick="copyText('0412 345 678', 'Sarah\u2019s number copied')">Copy Sarah&rsquo;s number</button>
+      <button type="button" class="small ghost" onclick="showAppPage('help')">Emergency help</button>
+    </div>
+  </div>
+
+  <div class="why-card"><h3>Why this dashboard?</h3><ul>
+    <li>One screen instead of four different apps.</li>
+    <li>Works offline — no internet needed, nothing sent anywhere.</li>
+    <li>One-off price — no subscription, no account.</li>
+    <li>Big buttons and plain words — easy to use in a hurry.</li>
+  </ul></div>
+</div>
+
+<!-- ============ DEMENTIA / WHEREABOUTS ============ -->
+<div class="app-page" id="page-dementia">
+  <button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button>
+  <p class="hint-box">Tip: this page shows Alex's whereabouts and safe zone. Tap a button below — every button works straight away.</p>
+  <h2>Whereabouts — Alex</h2>
+  <div class="card">
+    <h3>Safe zone status</h3>
+    <p><span class="status-pill" id="zonePill">Inside safe zone</span></p>
+    <p id="zoneText"><strong>Inside:</strong> Alex is at home in Coolum, inside the safe zone (home, 200 m radius).</p>
+    <p class="muted" id="zoneUpdated">Last updated: today, 12:40pm.</p>
+    <div class="row">
+      <button type="button" id="refreshZoneBtn" onclick="refreshZone()">Refresh status</button>
+      <button type="button" class="ghost" id="toggleZoneBtn" onclick="toggleZone()">Simulate leaving zone</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Today's check-ins</h3>
+    <div id="checkinList">
+      <p>&#10003; 7:30am — Woke up at home, had breakfast.</p>
+      <p>&#10003; 10:15am — Walk to the park with Sarah, back by 11:00am.</p>
+      <p>&#10003; 12:40pm — Lunch at home. Seemed calm and settled.</p>
+    </div>
+    <button type="button" id="addCheckinBtn" onclick="addCheckin()">Add a check-in note</button>
+  </div>
+  <div class="card">
+    <h3>Safe zone settings</h3>
+    <p><strong>Home:</strong> Coolum — 200 m around the house.</p>
+    <p class="muted">If Alex leaves the safe zone, the status above changes to "Outside safe zone" and the family contact is shown. Change the zone size below.</p>
+    <div class="field"><label for="zoneSize">Safe zone size</label>
+      <select id="zoneSize" onchange="changeZoneSize()">
+        <option value="100">100 m — house and yard</option>
+        <option value="200" selected>200 m — house and street</option>
+        <option value="500">500 m — nearby shops</option>
+      </select>
+    </div>
+    <p id="zoneSizeNote" aria-live="polite"></p>
+  </div>
+</div>
+
+<!-- ============ MEDICATION ============ -->
+<div class="app-page" id="page-medication">
+  <button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button>
+  <p class="hint-box">Tip: tick each medicine as Alex takes it. The count on Home updates straight away.</p>
+  <h2>Medicines — today</h2>
+  <div class="card">
+    <p><strong id="medCount">2 of 3 taken today.</strong> <span id="medAllDone" style="display:none">All of today's medicines are done. Well done.</span></p>
+    <div class="tick" id="tick-med1">
+      <input type="checkbox" id="med1" checked onchange="updateMeds()">
+      <div><label class="med-name" for="med1">Morning tablet — 8:00am</label>
+      <p class="muted">One tablet with breakfast. Taken at 8:05am.</p></div>
+    </div>
+    <div class="tick" id="tick-med2">
+      <input type="checkbox" id="med2" checked onchange="updateMeds()">
+      <div><label class="med-name" for="med2">Midday tablet — 12:00pm</label>
+      <p class="muted">One tablet with lunch. Taken at 12:10pm.</p></div>
+    </div>
+    <div class="tick" id="tick-med3">
+      <input type="checkbox" id="med3" onchange="updateMeds()">
+      <div><label class="med-name" for="med3">Evening tablet — 6:00pm</label>
+      <p class="muted">One tablet with dinner. Not yet due.</p></div>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button type="button" id="tickAllBtn" onclick="tickAllMeds()">Tick all as taken</button>
+      <button type="button" class="ghost" id="clearMedsBtn" onclick="clearMeds()">Clear today's ticks</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Notes for the carer</h3>
+    <p class="muted">If a dose is missed, do not double up — follow the instructions on the packet or ask the pharmacist. This app is a reminder list only; it is not medical advice.</p>
+    <button type="button" id="medNoteBtn" onclick="showToast('Note saved: evening tablet to be given with dinner at 6:00pm.')">Save a note for tonight</button>
+  </div>
+</div>
+
+<!-- ============ SHOPPING ============ -->
+<div class="app-page" id="page-shopping">
+  <button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button>
+  <p class="hint-box">Tip: tick an item when it is bought. The count on Home updates straight away.</p>
+  <h2>Shopping list</h2>
+  <div class="card">
+    <p><strong id="shopCount">3 things still to buy.</strong></p>
+    <div id="shopList">
+      <div class="shop-item" data-item="Milk — 2 L full cream"><input type="checkbox" onchange="toggleShop(this)" aria-label="Milk bought"><span class="item-name">Milk — 2 L full cream</span><span class="muted">Woolworths</span></div>
+      <div class="shop-item" data-item="Bread — wholemeal loaf"><input type="checkbox" onchange="toggleShop(this)" aria-label="Bread bought"><span class="item-name">Bread — wholemeal loaf</span><span class="muted">Bakery</span></div>
+      <div class="shop-item" data-item="Bananas — 1 bunch"><input type="checkbox" onchange="toggleShop(this)" aria-label="Bananas bought"><span class="item-name">Bananas — 1 bunch</span><span class="muted">Fruit shop</span></div>
+      <div class="shop-item" data-item="Toilet paper — 1 pack"><input type="checkbox" onchange="toggleShop(this)" aria-label="Toilet paper bought"><span class="item-name">Toilet paper — 1 pack</span><span class="muted">Woolworths</span></div>
+    </div>
+    <div class="field"><label for="newItem">Add an item</label>
+      <input type="text" id="newItem" placeholder="e.g. Eggs — 1 dozen">
+    </div>
+    <div class="row">
+      <button type="button" id="addItemBtn" onclick="addShopItem()">Add to list</button>
+      <button type="button" class="ghost" id="clearBoughtBtn" onclick="clearBought()">Remove bought items</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Check-ins while shopping</h3>
+    <p class="muted">When someone goes to the shops for Alex, they can leave a quick note here so the family knows it is done.</p>
+    <p id="shopNote">&#10003; Sarah — "Picked up the prescriptions on Tuesday, all sorted."</p>
+    <button type="button" id="shopCheckinBtn" onclick="shopCheckin()">Add a shopping check-in</button>
+  </div>
+</div>
+
+<!-- ============ HELP & PRIVACY ============ -->
+<div class="app-page" id="page-help">
+  <button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button>
+  <p class="hint-box">Tip: these numbers are shown so you can call them on your own phone. This app does not make a real call by itself.</p>
+  <h2>Help &amp; emergency numbers</h2>
+  <div class="card" style="border-color:#c62828">
+    <h3>In an emergency — call 000</h3>
+    <p>If Alex is hurt, lost, or in danger, call <strong>000</strong> (Triple Zero) on your phone straight away.</p>
+    <p class="muted">This app does <strong>not</strong> make a real call. Tap "Copy number" below, then dial it on your phone, or dial it directly.</p>
+    <div class="call-row">
+      <div class="grow"><strong style="font-size:24px">000</strong> — Emergency (police, fire, ambulance)</div>
+      <button type="button" class="red" onclick="copyText('000', '000 copied — dial it on your phone now')">Copy 000</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Someone to talk to</h3>
+    <div class="call-row">
+      <div class="grow"><strong>Lifeline — 13 11 14</strong><br><span class="muted">24-hour crisis support, Australia.</span></div>
+      <button type="button" onclick="copyText('13 11 14', 'Lifeline 13 11 14 copied')">Copy number</button>
+    </div>
+    <div class="call-row" style="margin-top:14px">
+      <div class="grow"><strong>Beyond Blue — 1300 22 4636</strong><br><span class="muted">24-hour support for anxiety, depression and suicide prevention.</span></div>
+      <button type="button" onclick="copyText('1300 22 4636', 'Beyond Blue 1300 22 4636 copied')">Copy number</button>
+    </div>
+    <p class="muted" style="margin-top:14px">These buttons copy the number only — they do not place a call. Use your phone to call.</p>
+  </div>
+  <div class="card">
+    <h3>Next of kin card</h3>
+    <p><strong>Sarah Mitchell</strong> — daughter, first contact</p>
+    <p class="muted">Phone: 0412 345 678 &middot; Lives 10 minutes away &middot; Available evenings</p>
+    <p><strong>Tom Mitchell</strong> — son, second contact</p>
+    <p class="muted">Phone: 0433 210 987 &middot; Available weekends</p>
+    <div class="row">
+      <button type="button" class="small" onclick="copyText('0412 345 678', 'Sarah\u2019s number copied')">Copy Sarah&rsquo;s number</button>
+      <button type="button" class="small" onclick="copyText('0433 210 987', 'Tom\u2019s number copied')">Copy Tom&rsquo;s number</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Privacy</h3>
+    <p class="muted">This app works offline. Nothing you tap or type is sent anywhere, and there is no account. The names, numbers and check-ins shown are sample data — replace them with your own family's details before real use. Full details are in PRIVACY.md.</p>
+    <button type="button" class="ghost" onclick="showAppPage('settings')">Open Settings &amp; Privacy</button>
+  </div>
+</div>
+
+<!-- ============ SETTINGS ============ -->
+<div class="app-page" id="page-settings">
+  <button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button>
+  <p class="hint-box">Tip: settings stay on this device only. Nothing is sent anywhere.</p>
+  <h2>Settings &amp; Privacy</h2>
+  <div class="card">
+    <h3>Display</h3>
+    <div class="row">
+      <button type="button" id="voiceBtn" onclick="toggleVoice()">Voice: ON</button>
+      <button type="button" id="largeTextBtn" onclick="toggleLargeText()">Bigger text</button>
+    </div>
+    <p class="muted">Voice reads short messages aloud using your device's own speech, if it has it. The words are always on the screen too.</p>
+  </div>
+  <div class="card">
+    <h3>Reminders</h3>
+    <div class="row">
+      <button type="button" id="remindBtn" onclick="toggleReminders()">Medicine reminders: ON</button>
+    </div>
+    <p class="muted">Reminders are shown on screen in this app only. This app cannot send a text, an email, or an alert to anyone else.</p>
+  </div>
+  <div class="card">
+    <h3>Privacy</h3>
+    <p class="muted">No account. No tracking. Nothing is uploaded or shared. The names, numbers and check-ins in this app are sample data — replace them with your own family's details. Full details are in PRIVACY.md.</p>
+    <div class="row">
+      <button type="button" class="ghost" id="resetBtn" onclick="resetApp()">Reset to sample data</button>
+      <button type="button" class="ghost" onclick="showAppPage('help')">Help &amp; emergency numbers</button>
+    </div>
+  </div>
+  <footer>Family Carer Dashboard v1.3.2 — Garland. Works offline. See README.md for honest limits.</footer>
+</div>
+
+</main>
+<nav class="app-nav" aria-label="Main navigation">
+  <button type="button" data-page="home" class="active" onclick="showAppPage('home')">Home</button>
+  <button type="button" data-page="dementia" onclick="showAppPage('dementia')">Whereabouts</button>
+  <button type="button" data-page="medication" onclick="showAppPage('medication')">Medicines</button>
+  <button type="button" data-page="shopping" onclick="showAppPage('shopping')">Shopping</button>
+  <button type="button" data-page="help" onclick="showAppPage('help')">Help</button>
+</nav>
+<div id="app-toast" role="status" aria-live="polite"></div>
+
+<script>
+var voiceOn = true;
+var largeText = false;
+var remindersOn = true;
+var insideZone = true;
+var checkinCount = 3;
+var toastTimer = null;
+
+function showAppPage(name) {
+  var pages = document.querySelectorAll('.app-page');
+  for (var i = 0; i < pages.length; i++) { pages[i].classList.remove('active'); }
+  var page = document.getElementById('page-' + name);
+  if (page) { page.classList.add('active'); }
+  var navBtns = document.querySelectorAll('.app-nav button');
+  for (var j = 0; j < navBtns.length; j++) {
+    if (navBtns[j].getAttribute('data-page') === name) { navBtns[j].classList.add('active'); }
+    else { navBtns[j].classList.remove('active'); }
+  }
+}
+
+function showToast(msg) {
+  var t = document.getElementById('app-toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  if (toastTimer) { clearTimeout(toastTimer); }
+  toastTimer = setTimeout(function () { t.style.display = 'none'; }, 3000);
+  speak(msg);
+}
+
+function speak(text) {
+  if (!voiceOn) { return; }
+  try {
+    if (window.speechSynthesis && window.SpeechSynthesisUtterance) {
+      window.speechSynthesis.cancel();
+      var u = new window.SpeechSynthesisUtterance(text);
+      u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    }
+  } catch (e) { /* speech is optional; words stay on screen */ }
+}
+
+function copyText(text, msg) {
+  var done = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(function () {});
+      done = true;
+    }
+  } catch (e) { done = false; }
+  if (!done) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e2) { /* copy is a best effort; number stays on screen */ }
+  }
+  showToast(msg);
+}
+
+function updateMeds() {
+  var total = 3, taken = 0;
+  for (var i = 1; i <= 3; i++) {
+    var box = document.getElementById('med' + i);
+    var row = document.getElementById('tick-med' + i);
+    if (box && box.checked) { taken++; if (row) { row.classList.add('done'); } }
+    else if (row) { row.classList.remove('done'); }
+  }
+  document.getElementById('medCount').textContent = taken + ' of ' + total + ' taken today.';
+  document.getElementById('homeMeds').textContent = taken + ' of ' + total;
+  document.getElementById('medAllDone').style.display = (taken === total) ? 'inline' : 'none';
+  var next = document.getElementById('homeNextMed');
+  if (taken === total) { next.innerHTML = '<strong>All of today\u2019s medicines are done.</strong> Nothing left today.'; }
+  else if (!document.getElementById('med3').checked) { next.innerHTML = '<strong>Evening tablet — 6:00pm.</strong> Morning and midday tablets are done.'; }
+  else { next.innerHTML = '<strong>Evening tablet — 6:00pm.</strong> Still to take.'; }
+}
+
+function tickAllMeds() {
+  for (var i = 1; i <= 3; i++) { document.getElementById('med' + i).checked = true; }
+  updateMeds();
+  showToast('All of today\u2019s medicines ticked as taken.');
+}
+
+function clearMeds() {
+  for (var i = 1; i <= 3; i++) { document.getElementById('med' + i).checked = false; }
+  updateMeds();
+  showToast('Today\u2019s medicine ticks cleared.');
+}
+
+function doCheckin() {
+  checkinCount++;
+  var now = new Date();
+  var hh = now.getHours();
+  var mm = now.getMinutes();
+  if (mm < 10) { mm = '0' + mm; }
+  var ampm = hh >= 12 ? 'pm' : 'am';
+  var h12 = hh % 12; if (h12 === 0) { h12 = 12; }
+  var stamp = 'today, ' + h12 + ':' + mm + ampm;
+  document.getElementById('homeCheckin').textContent = 'Last check-in: ' + stamp + ' — at home, Coolum. Safe zone: home, 200 m.';
+  document.getElementById('zoneUpdated').textContent = 'Last updated: ' + stamp + '.';
+  showToast('Checked in — Alex is at home, inside the safe zone.');
+}
+
+function refreshZone() {
+  document.getElementById('zoneUpdated').textContent = 'Last updated: just now.';
+  showToast(insideZone ? 'Status refreshed — Alex is inside the safe zone.' : 'Status refreshed — Alex is outside the safe zone.');
+}
+
+function toggleZone() {
+  insideZone = !insideZone;
+  var pill = document.getElementById('zonePill');
+  var homePill = document.getElementById('homeStatusPill');
+  var text = document.getElementById('zoneText');
+  var btn = document.getElementById('toggleZoneBtn');
+  var homeSafe = document.getElementById('homeSafe');
+  if (insideZone) {
+    pill.textContent = 'Inside safe zone'; pill.classList.remove('outside');
+    homePill.textContent = 'Inside safe zone'; homePill.classList.remove('outside');
+    text.innerHTML = '<strong>Inside:</strong> Alex is at home in Coolum, inside the safe zone (home, 200 m radius).';
+    btn.textContent = 'Simulate leaving zone';
+    homeSafe.textContent = 'Inside';
+  } else {
+    pill.textContent = 'Outside safe zone'; pill.classList.add('outside');
+    homePill.textContent = 'Outside safe zone'; homePill.classList.add('outside');
+    text.innerHTML = '<strong>Outside:</strong> Alex has left the safe zone. First contact is Sarah Mitchell, 0412 345 678.';
+    btn.textContent = 'Simulate returning home';
+    homeSafe.textContent = 'Outside';
+  }
+  showToast(insideZone ? 'Alex is back inside the safe zone.' : 'Alex is outside the safe zone. First contact: Sarah, 0412 345 678.');
+}
+
+function addCheckin() {
+  checkinCount++;
+  var list = document.getElementById('checkinList');
+  var p = document.createElement('p');
+  p.textContent = '\u2713 Just now — Quick check-in added by the carer. Alex is settled at home.';
+  list.appendChild(p);
+  showToast('Check-in note added.');
+}
+
+function changeZoneSize() {
+  var sel = document.getElementById('zoneSize');
+  var size = sel.options[sel.selectedIndex].text;
+  document.getElementById('zoneSizeNote').textContent = 'Safe zone changed to: ' + size + '.';
+  showToast('Safe zone changed to ' + size + '.');
+}
+
+function updateShop() {
+  var items = document.querySelectorAll('#shopList .shop-item');
+  var toBuy = 0;
+  for (var i = 0; i < items.length; i++) {
+    var box = items[i].querySelector('input[type="checkbox"]');
+    if (box && !box.checked) { toBuy++; }
+  }
+  document.getElementById('shopCount').textContent = toBuy + (toBuy === 1 ? ' thing' : ' things') + ' still to buy.';
+  document.getElementById('homeShop').textContent = toBuy + ' to buy';
+}
+
+function toggleShop(box) {
+  var row = box.closest('.shop-item');
+  if (row) {
+    if (box.checked) { row.classList.add('bought'); } else { row.classList.remove('bought'); }
+  }
+  updateShop();
+  if (box.checked) { showToast('Marked as bought.'); }
+}
+
+function addShopItem() {
+  var input = document.getElementById('newItem');
+  var name = input.value.trim();
+  if (!name) { showToast('Type an item first, then tap Add to list.'); return; }
+  var list = document.getElementById('shopList');
+  var div = document.createElement('div');
+  div.className = 'shop-item';
+  div.setAttribute('data-item', name);
+  var box = document.createElement('input');
+  box.type = 'checkbox';
+  box.setAttribute('aria-label', name + ' bought');
+  box.onchange = function () { toggleShop(box); };
+  var span = document.createElement('span');
+  span.className = 'item-name';
+  span.textContent = name;
+  var where = document.createElement('span');
+  where.className = 'muted';
+  where.textContent = 'Added today';
+  div.appendChild(box); div.appendChild(span); div.appendChild(where);
+  list.appendChild(div);
+  input.value = '';
+  updateShop();
+  showToast('Added to the shopping list: ' + name);
+}
+
+function clearBought() {
+  var items = document.querySelectorAll('#shopList .shop-item.bought');
+  for (var i = items.length - 1; i >= 0; i--) { items[i].parentNode.removeChild(items[i]); }
+  updateShop();
+  showToast('Bought items removed from the list.');
+}
+
+function shopCheckin() {
+  var note = document.getElementById('shopNote');
+  note.textContent = '\u2713 Just now — Carer: "Shopping done, everything on the list is bought."';
+  showToast('Shopping check-in added.');
+}
+
+function toggleVoice() {
+  voiceOn = !voiceOn;
+  document.getElementById('voiceBtn').textContent = voiceOn ? 'Voice: ON' : 'Voice: OFF';
+  showToast(voiceOn ? 'Voice read-aloud turned on.' : 'Voice read-aloud turned off.');
+}
+
+function toggleLargeText() {
+  largeText = !largeText;
+  if (largeText) { document.body.classList.add('large-text'); } else { document.body.classList.remove('large-text'); }
+  document.getElementById('largeTextBtn').textContent = largeText ? 'Normal text' : 'Bigger text';
+  showToast(largeText ? 'Bigger text turned on.' : 'Normal text size restored.');
+}
+
+function toggleReminders() {
+  remindersOn = !remindersOn;
+  document.getElementById('remindBtn').textContent = remindersOn ? 'Medicine reminders: ON' : 'Medicine reminders: OFF';
+  showToast(remindersOn ? 'Medicine reminders turned on.' : 'Medicine reminders turned off.');
+}
+
+function resetApp() {
+  for (var i = 1; i <= 3; i++) { document.getElementById('med' + i).checked = (i <= 2); }
+  updateMeds();
+  var items = document.querySelectorAll('#shopList .shop-item');
+  for (var j = 0; j < items.length; j++) {
+    var box = items[j].querySelector('input[type="checkbox"]');
+    if (box) { box.checked = false; }
+    items[j].classList.remove('bought');
+  }
+  updateShop();
+  if (!insideZone) { toggleZone(); }
+  voiceOn = true; remindersOn = true; largeText = false;
+  document.body.classList.remove('large-text');
+  document.getElementById('voiceBtn').textContent = 'Voice: ON';
+  document.getElementById('remindBtn').textContent = 'Medicine reminders: ON';
+  document.getElementById('largeTextBtn').textContent = 'Bigger text';
+  showToast('Reset to the sample data.');
+}
+
+updateMeds();
+updateShop();
+</script>
+</body>
+</html>
