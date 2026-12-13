@@ -1,4 +1,4 @@
-# Garland Family Carer Dashboard
+# Xgo Family Carer Dashboard
 
 **Price: US$49, one-off.**
 
@@ -89,7 +89,7 @@ A web browser. That is all. No API key, no account, no install.
 
 ## Version notes — v1.3.0 (Dec 2026)
 
-- **v1.3.0:** First release, built to the v1.3.0 standard: clean professional design with the consistent navy / teal / gold style shared across Garland apps, 18px body text, separate pages, bottom navigation, Settings & Privacy page, and every button tested working.
+- **v1.3.0:** First release, built to the v1.3.0 standard: clean professional design with the consistent navy / teal / gold style shared across Xgo apps, 18px body text, separate pages, bottom navigation, Settings & Privacy page, and every button tested working.
 - All buttons tested working, with instant replies and no outside requests.
 - Wording audited: no claim of real GPS tracking, real calls, alerts, or medical advice, and no claim to beat any big platform on capability. What is real and what is not is stated above.
 
@@ -108,7 +108,7 @@ Gemini is Google's multimodal AI (text and images, long context, fast). To use i
 
 No Gemini 5 exists as of Dec 2026 — latest is Gemini 3.8 Flash / Gemini 3 Pro. Updated Dec 2026.
 
-**Honest limits:** Garland does not beat Gemini on raw capability, model size, or scale. What this product offers instead: a simple offline demo, a one-off price with no subscription, and an app made to help people. Gemini is a separate Google service with its own terms, pricing and limits.
+**Honest limits:** Xgo does not beat Gemini on raw capability, model size, or scale. What this product offers instead: a simple offline demo, a one-off price with no subscription, and an app made to help people. Gemini is a separate Google service with its own terms, pricing and limits.
 
 Gemini is optional and the app works offline as a demo without it. No medical advice is given, and no personal data is sent to any API by default.
 
