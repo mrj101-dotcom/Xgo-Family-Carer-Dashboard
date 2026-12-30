@@ -62,7 +62,7 @@ Tap the bar at the bottom to move between pages. Only one page shows at a time, 
 ## Why this app is better (honestly)
 
 - **Works offline** — no internet needed, nothing is sent anywhere.
-- **One-off price (US$49)** — subscription only, no account, no login.
+- **Subscription price (US$49 as listed)** — subscription only, no one-off purchase, no account or login needed for the demo.
 - **Simple** — big buttons, clear labels, plain words.
 - **Instant** — no waiting, no delays, every button answers straight away.
 - **Made to help people** — built for families who need a hand, not for ads or tracking.
@@ -76,6 +76,8 @@ It does **not** beat big platforms on catalogue, scale, live network, or raw cap
 - `README.md` — this file.
 - `PRIVACY.md` — privacy notes.
 - `config.example.json` — example settings only. No real personal data.
+
+Also included in this package: `.editorconfig` · `.gitattributes` · `.github` · `.gitignore` · `404.html` · `BRANCH-PROTECTION.md` · `CHANGELOG.md` · `CODEOWNERS` · `CODE_OF_CONDUCT.md` · `CONTRIBUTING.md` · `GEMINI.md` · `LICENSE` · `SECURITY.md` · `SUPPORT.md` · `index.html` · `test.js` — support, privacy, security, licence and GitHub permission files where shown. Ask first / pull request only / only moelzy merges; never send passwords, card details or codes.
 
 ## Buyer needs
 
@@ -144,3 +146,21 @@ Gemini is optional and the app works offline as a demo without it. No medical ad
 - Pay only on Stripe or PayPal checkout — never by bank transfer, gift card or code. No card details are entered in this app.
 - PayPal subscription checkout is still being set up by the owner; the Stripe link above is the live checkout. Owner bank/tax setup stays inside Stripe/PayPal only — never in chat or this repo.
 
+
+## Testing
+
+With Node.js installed, run `node test.js` from this package folder. All checks should pass before any change is merged. Changes are ask-first and pull-request only, and only moelzy merges.
+
+## Add to your phone Home Screen
+
+Open this package's `index.html` in your phone browser, then use **Add to Home Screen** (iPhone Safari: Share button; Android Chrome: browser menu) to keep an Xgo shortcut with the rest of your apps. This is a browser shortcut, not an App Store or Google Play install: it opens the same page, needs the file or hosted page to stay where it is, and does not change the honest demo/starter limits above. It never asks for your password, card details or one-time codes.
+
+
+## Support
+
+See `SUPPORT.md` for how to get help, the honest demo/starter limits, and the permission-only contribution rules (ask first, pull request only, only moelzy merges).
+
+
+## Package picture
+
+Xgo Family Carer Dashboard uses the Xgo realistic professional v4 picture (deep navy/gold, adult presentation, no cartoon/kid look), embedded as the hero/guide picture in `index.html`. Image: AI-generated realistic picture — not a photograph. Honest limits: If it does not, the words are always on the screen.
