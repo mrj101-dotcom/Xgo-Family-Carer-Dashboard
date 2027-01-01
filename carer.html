@@ -132,9 +132,9 @@
   <div class="card">
     <h3>Next of kin</h3>
     <p><strong>Sarah Mitchell</strong> — daughter, first contact</p>
-    <p class="muted">Phone: 0412 345 678 &middot; Lives 10 minutes away &middot; Available evenings</p>
+    <p class="muted">Phone: 0491 570 156 &middot; Lives 10 minutes away &middot; Available evenings</p>
     <div class="row">
-      <button type="button" class="small" onclick="copyText('0412 345 678', 'Sarah\u2019s number copied')">Copy Sarah&rsquo;s number</button>
+      <button type="button" class="small" onclick="copyText('0491 570 156', 'Sarah\u2019s number copied')">Copy Sarah&rsquo;s number</button>
       <button type="button" class="small ghost" onclick="showAppPage('help')">Emergency help</button>
     </div>
   </div>
@@ -278,12 +278,12 @@
   <div class="card">
     <h3>Next of kin card</h3>
     <p><strong>Sarah Mitchell</strong> — daughter, first contact</p>
-    <p class="muted">Phone: 0412 345 678 &middot; Lives 10 minutes away &middot; Available evenings</p>
+    <p class="muted">Phone: 0491 570 156 &middot; Lives 10 minutes away &middot; Available evenings</p>
     <p><strong>Tom Mitchell</strong> — son, second contact</p>
-    <p class="muted">Phone: 0433 210 987 &middot; Available weekends</p>
+    <p class="muted">Phone: 0491 570 157 &middot; Available weekends</p>
     <div class="row">
-      <button type="button" class="small" onclick="copyText('0412 345 678', 'Sarah\u2019s number copied')">Copy Sarah&rsquo;s number</button>
-      <button type="button" class="small" onclick="copyText('0433 210 987', 'Tom\u2019s number copied')">Copy Tom&rsquo;s number</button>
+      <button type="button" class="small" onclick="copyText('0491 570 156', 'Sarah\u2019s number copied')">Copy Sarah&rsquo;s number</button>
+      <button type="button" class="small" onclick="copyText('0491 570 157', 'Tom\u2019s number copied')">Copy Tom&rsquo;s number</button>
     </div>
   </div>
   <div class="card">
@@ -460,11 +460,11 @@ function toggleZone() {
   } else {
     pill.textContent = 'Outside safe zone'; pill.classList.add('outside');
     homePill.textContent = 'Outside safe zone'; homePill.classList.add('outside');
-    text.innerHTML = '<strong>Outside:</strong> Alex has left the safe zone. First contact is Sarah Mitchell, 0412 345 678.';
+    text.innerHTML = '<strong>Outside:</strong> Alex has left the safe zone. First contact is Sarah Mitchell, 0491 570 156.';
     btn.textContent = 'Simulate returning home';
     homeSafe.textContent = 'Outside';
   }
-  showToast(insideZone ? 'Alex is back inside the safe zone.' : 'Alex is outside the safe zone. First contact: Sarah, 0412 345 678.');
+  showToast(insideZone ? 'Alex is back inside the safe zone.' : 'Alex is outside the safe zone. First contact: Sarah, 0491 570 156.');
 }
 
 function addCheckin() {
